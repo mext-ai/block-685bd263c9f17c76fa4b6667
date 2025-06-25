@@ -1,9 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 
 interface BlockProps {
+  title?: string;
+  description?: string;
 }
 
-const Block: React.FC<BlockProps> = () => {
+const Block: React.FC<BlockProps> = ({ title, description }) => {
+  useEffect(() => {
+    // Send completion event immediately since this is a simple display block
+    window.postMessage({ type: 'BLOCK_COMPLETION', blockId: '685bd263c9f17c76fa4b6667', completed: true }, '*');
+    window.parent.postMessage({ type: 'BLOCK_COMPLETION', blockId: '685bd263c9f17c76fa4b6667', completed: true }, '*');
+  }, []);
+
   return (
     <div style={{
       display: 'flex',
@@ -11,18 +19,13 @@ const Block: React.FC<BlockProps> = () => {
       alignItems: 'center',
       height: '100vh',
       fontFamily: 'Arial, sans-serif',
+      fontSize: '2rem',
+      fontWeight: 'bold',
       background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-      margin: 0,
-      color: 'white'
+      color: 'white',
+      textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
     }}>
-      <h1 style={{
-        fontSize: '3rem',
-        textAlign: 'center',
-        textShadow: '2px 2px 4px rgba(0,0,0,0.3)',
-        margin: 0
-      }}>
-        Hi there, I'm an empty block ✨
-      </h1>
+      Hi I'm Fabien
     </div>
   );
 };
